@@ -1,0 +1,111 @@
+@using PayslipPdf.Models
+
+@code {
+    [Parameter] public required PayslipData PayslipData { get; set; }
+    [Parameter] public required PayslipDetails PayslipDetails { get; set; }
+    
+    private RenderFragment Period => @<PayslipPeriod From="@PayslipData.PeriodFrom" To="@PayslipData.PeriodTo" Year="@PayslipData.PeriodYear"></PayslipPeriod>;
+
+    private List<PayslipRow> rows = new()
+    {
+        new() { Number="1000", Name = "Månedsløn", Beløb= "20000" },
+        new() { Number="3061", Name = "Værdi af sundhedsforsikring", Value = "109,56" },
+        new() { Number="3152", Name = "Tandforsikring", Beløb = "130,92-"},
+        new() { Number="4911", Name = "Ferie 0201", Value = "1,00"},
+        new() { Number="6021", Name = "Pension egen obligatorisk %", Grundlag = "30,000.00", Sats = "7,00", Beløb = "2,000.00-"},
+        new() { Number="6201", Name = "Pension egen frivillig %", Grundlag = "30,000.00", Sats = "7,00", Beløb = "2,000.00-" },
+        new() { Number="7500", Name = "St. bededagskomp.", Value = "238,50", Grundlag = "30,000.00"},
+        new() { Number="7523", Name = "St. bededagskomp. Udbt. løb" },
+        new() { Number="8100", Name = "ATP A-sats" },
+        new() { Number="8170", Name = "ATP firmabidrag", Value = "198,00" },
+        new() { Number="8220", Name = "AM-bidrag af løn" },
+        new() { Number="8250", Name = "A-skat af løn"},
+        new() { Number="9420", Name = "Frokostordning", Beløb = "123-"},
+        new() { Number=S},
+        new() { Name = "Overført til AP pension", Sats = "123"},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+        new() { Number=S},
+
+    };
+
+    private RenderFragment PayslipTable => @<PayslipTable Rows="@rows"/>;
+    
+    private RenderFragment BoringStuff => @<ThreeColumnBlock
+                                         Column1="@col1"
+                                         Column2="@col2"
+                                         Column3="@col3" />;
+
+    private const string S = "\u00A0";
+
+    private List<LineRow> col1 = new()
+    {
+        new() { Left = "AM-grundlag", Right = "100" },
+        new() { Left = "AM-bidrag", Right = "200" },
+        new() { Left = "A-indkomst", Right = "300" },
+        new() { Left = "A-skat", Right = "400" },
+        new() { Left = "ATP eget", Right = "500" },
+        new() { Left = "ATP firma", Right = "600" }
+    };
+
+    private List<LineRow> col2 = new()
+    {
+        new() { Left = S, Right = S },
+        new() { Left = "Pension egen", Right = "999" }
+    };
+
+    private List<LineRow> col3 = new()
+    {
+        new() { Left = "Indv ferieår DG", Right = "6,40" },
+        new() { Left = S, Right = S },
+        new() { Left = "Ferieberet.løn", Right = "30" },
+        new() { Left = "Ferietillæg", Right = "40" },
+        new() { Left = S, Right = S },
+        new() { Left = S, Right = S },
+        new() { Left = S, Right = S },
+        new() { Left = "Timer år/dato", Right = "160,33" },
+        new() { Left = S, Right = S },
+        new() { Left = S, Right = S },
+        new() { Left = S, Right = S },
+    };
+    
+    private RenderFragment Transfer => @<PayTransferLine PayTransferDate="@PayslipData.PayTransferDay" PayTransferAmount="@PayslipData.PayTransferAmount"></PayTransferLine>;
+    
+    private List<RenderFragment> Blocks => new()
+    {
+        Period, PayslipTable, Transfer, BoringStuff 
+    };
+}
+
+@{
+    Dictionary<string, string> lines = new()
+    {
+        { "CVR-nummer", PayslipData.CompanyData.Cvr }, // TODO This needs to be lifted up
+        { S, S },
+        { "CPR-nummer", PayslipData.EmployeeData.Cpr},
+        { "Medarbejder", "10582"},
+        { "Ansættelsesdato", PayslipData.EmployeeData.HireDate.ToShortDateString()},
+        { "Fratrædelsesdato", ""},
+        { "Normtid", "160,33 /160,33"},
+        { "Stillingskategori", "1001"},
+        { "Afdeling", "13"},
+        { "Udbetalingssted", "1137"}
+    };
+}
+
+<Image ImagePath="@PayslipData.CompanyData.Logo"></Image>
+
+<StringBox Items="lines"/>
+
+<MultiLineStringBox Blocks="Blocks" />

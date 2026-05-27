@@ -1,0 +1,43 @@
+@if (!string.IsNullOrEmpty(_base64Image))
+{
+    <div class="image-wrapper" style="display: flex; justify-content: flex-end;">
+        <img src='@_base64Image' style='max-width: 30%; height: auto; margin-bottom: 20px; margin-top: 20px' />
+    </div>
+}
+
+@code {
+    [Parameter]
+    public string? ImagePath { get; set; }
+
+    private string? _base64Image;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (string.IsNullOrWhiteSpace(ImagePath))
+        {
+            _base64Image = null;
+            return;
+        }
+
+        if (!File.Exists(ImagePath))
+        {
+            _base64Image = null;
+            return;
+        }
+
+        var bytes = await File.ReadAllBytesAsync(ImagePath);
+        var base64 = Convert.ToBase64String(bytes);
+
+        var extension = Path.GetExtension(ImagePath).ToLowerInvariant();
+
+        var mimeType = extension switch
+        {
+            ".png" => "image/png",
+            ".jpg" => "image/jpeg",
+            ".jpeg" => "image/jpeg",
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        _base64Image = $"data:{mimeType};base64,{base64}";
+    }
+}

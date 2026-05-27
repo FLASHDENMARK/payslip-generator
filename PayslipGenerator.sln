@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayslipGenerator", "PayslipGenerator\PayslipGenerator.csproj", "{36C0A886-9D6F-477E-9748-A51D24199220}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PdfGenerator", "PdfGenerator\PdfGenerator.csproj", "{B1ECB246-432D-456B-BC01-280A1EB85241}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PayslipPdf", "PayslipPdf\PayslipPdf.csproj", "{29FB1AC8-7018-4E17-AAC0-5A18215B2952}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36C0A886-9D6F-477E-9748-A51D24199220}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36C0A886-9D6F-477E-9748-A51D24199220}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36C0A886-9D6F-477E-9748-A51D24199220}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36C0A886-9D6F-477E-9748-A51D24199220}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1ECB246-432D-456B-BC01-280A1EB85241}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1ECB246-432D-456B-BC01-280A1EB85241}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1ECB246-432D-456B-BC01-280A1EB85241}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1ECB246-432D-456B-BC01-280A1EB85241}.Release|Any CPU.Build.0 = Release|Any CPU
+		{29FB1AC8-7018-4E17-AAC0-5A18215B2952}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{29FB1AC8-7018-4E17-AAC0-5A18215B2952}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{29FB1AC8-7018-4E17-AAC0-5A18215B2952}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{29FB1AC8-7018-4E17-AAC0-5A18215B2952}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

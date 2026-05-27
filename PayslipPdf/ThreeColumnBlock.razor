@@ -1,0 +1,61 @@
+<div class='three-column'>
+    <div class='column'>
+        @foreach (var row in Column1)
+        {
+        <div class='line'>
+            <span>@row.Left</span>
+            <span>@row.Right</span>
+        </div>
+        }
+    </div>
+
+    <div class='column'>
+        @foreach (var row in Column2)
+        {
+        <div class='line'>
+            <span>@row.Left</span>
+            <span>@row.Right</span>
+        </div>
+        }
+    </div>
+
+    <div class='column'>
+        @foreach (var row in Column3)
+        {
+        <div class='line'>
+            <span>@row.Left</span>
+            <span>@row.Right</span>
+        </div>
+        }
+    </div>
+</div>
+
+@code {
+[Parameter] public List<LineRow> Column1 { get; set; } = new();
+[Parameter] public List<LineRow> Column2 { get; set; } = new();
+[Parameter] public List<LineRow> Column3 { get; set; } = new();
+}
+
+<style>
+    .three-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        width: 100%;
+    }
+
+    .column {
+        padding-left: 15px;
+        padding-top: 5px;
+        padding-right: 15px;
+    }
+
+    .column:not(:last-child) {
+        border-right: 1px solid black;
+    }
+
+    .line {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+</style>

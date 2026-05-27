@@ -1,0 +1,9 @@
+<div style="padding-left: 15px; padding-top: 2px; padding-bottom: 2px;">
+    Lønseddel for perioden @From - @To @Year
+</div>
+
+@code {
+    [Parameter] public required string From { get; set; }
+    [Parameter] public required string To { get; set; }
+    [Parameter] public required int Year { get; set; }
+}

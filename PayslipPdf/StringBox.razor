@@ -1,0 +1,53 @@
+<div class='string-box-wrapper'>
+    <div class='string-box' style='--value-column-width: 171px; font-family: "Courier New", monospace; font-weight: 500;'>
+        @if (Items != null)
+        {
+            <div class='kv-container'>
+                @foreach (var item in Items)
+                {
+                    <span class='key'>@item.Key</span>
+                    <span class='colon'>:</span>
+                    <span class='value'>@item.Value</span>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Dictionary<string, string>? Items { get; set; }
+}
+
+<style>
+    .string-box-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        width: 100%;
+        padding-bottom: 40px;
+    }
+
+    .string-box {
+        border: 1px solid black;
+        padding: 8px;
+        font-size: 13px;
+        display: inline-block;
+    }
+
+    .kv-container {
+        display: grid;
+        grid-template-columns:
+        max-content   /* key width */
+        max-content   /* colon */
+        var(--value-column-width); /* configurable value column width */
+        column-gap: 8px;
+    }
+
+    .key {
+        text-align: left;
+    }
+    .colon,
+    .value {
+        text-align: right;
+    }
+</style>

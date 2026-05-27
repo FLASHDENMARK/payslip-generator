@@ -1,0 +1,45 @@
+<div class='kv-box'>
+    @if (Items != null)
+    {
+        @foreach (var item in Items)
+        {
+            <div class='kv-row'>
+                <div class='kv-label'>@item.Key</div>
+                <div class='kv-colon'>:</div>
+                <div class='kv-value'>@item.Value</div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<KeyValuePair<string, string>>? Items { get; set; }
+}
+
+<style>
+    .kv-box {
+        border: 1px solid black;
+        padding: 8px;
+        display: inline-block;
+        font-family: monospace;
+    }
+
+    .kv-row {
+        display: grid;
+        grid-template-columns: auto 10px auto;
+    }
+
+    .kv-label {
+        text-align: right;
+        padding-right: 6px;
+    }
+
+    .kv-colon {
+        text-align: center;
+    }
+
+    .kv-value {
+        padding-left: 6px;
+    }
+</style>

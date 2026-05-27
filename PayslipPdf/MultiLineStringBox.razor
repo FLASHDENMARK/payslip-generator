@@ -1,0 +1,31 @@
+<div class="multi-block-wrapper" style="display: flex; flex-direction: column; gap: 0;">
+    @if (Blocks != null)
+    {
+        @foreach (var block in Blocks)
+        {
+            <div class="block">
+                @block
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter]
+    public List<RenderFragment>? Blocks { get; set; }
+}
+
+<style>
+    .multi-block-wrapper {
+        width: 100%;
+    }
+
+    .block {
+        border: 1px solid black;
+        border-top: none;
+    }
+
+    .block:first-child {
+        border-top: 1px solid black;
+    }
+</style>

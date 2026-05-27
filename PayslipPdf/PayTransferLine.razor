@@ -1,0 +1,9 @@
+<div style="display: flex; justify-content: space-between; padding-left: 15px; padding-right: 15px; padding-top: 2px; padding-bottom: 2px;">
+    <div>Overført via NemKonto med disp. dato @PayTransferDate</div>
+    <div>@PayTransferAmount</div>
+</div>
+
+@code {
+    [Parameter] public required string PayTransferDate { get; set; }
+    [Parameter] public required string PayTransferAmount { get; set; }
+}

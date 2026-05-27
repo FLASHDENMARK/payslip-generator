@@ -1,0 +1,52 @@
+<div class="payslip-table">
+    <!-- Header row -->
+    <div class="payslip-row header">
+        <div class="cell">&nbsp;</div>
+        <div class="cell">Specifikation</div>
+        <div class="cell numeric">&nbsp;</div>
+        <div class="cell numeric">Grundlag</div>
+        <div class="cell numeric">Enheder</div>
+        <div class="cell numeric">Sats</div>
+        <div class="cell numeric">Beløb</div>
+    </div>
+
+    <!-- Data rows -->
+    @foreach (var row in Rows)
+    {
+    <div class="payslip-row">
+        <div class="cell">@row.Number</div>
+        <div class="cell">@row.Name</div>
+        <div class="cell numeric">@row.Value</div>
+        <div class="cell numeric">@row.Grundlag</div>
+        <div class="cell numeric">@row.Enheder</div>
+        <div class="cell numeric">@row.Sats</div>
+        <div class="cell numeric">@row.Beløb</div>
+    </div>
+    }
+</div>
+
+@code {
+    [Parameter] public List<PayslipRow> Rows { get; set; } = new();
+}
+
+<style>
+    .payslip-table {
+        display: grid;
+        grid-template-columns: 60px 200px 60px 100px 80px 80px 100px;
+        padding-left: 15px;
+        padding-top: 5px;
+        padding-right: 15px;
+    }
+
+    .payslip-row {
+        display: contents;
+    }
+
+    .cell {
+        text-align: left;
+    }
+
+    .cell.numeric {
+        text-align: right;
+    }
+</style>
